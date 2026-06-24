@@ -168,7 +168,7 @@ feature {NONE} -- Initialization
 			help_about_item.select_actions.extend (agent on_about)
 				-- add actions to buttons
 			new_target_button.set_pebble_function (agent on_get_target)
-			new_target_button.select_actions.extend (agent on_make_new_target)
+--			new_target_button.select_actions.extend (agent on_make_new_target)
 			new_target_button.drop_actions.extend (agent on_drop_target)
 --			open_button.select_actions.extend (agent on_file_open)
 --			save_button.select_actions.extend (agent on_file_save)

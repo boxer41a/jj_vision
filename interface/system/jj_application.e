@@ -28,35 +28,14 @@ inherit
 	EV_APPLICATION
 		redefine
 			create_interface_objects,
+			initialize,
 			destroy
 		end
 
 create
-	make_and_launch
+	default_create
 
 feature {NONE} -- Initialization
-
-	make_and_launch
-			-- Initialize and launch application
-		local
---			l_app: EV_APPLICATION
-		do
---				-- The use of `l_app' instead of inheritance is the style
---				-- used by the wizard in version 23.09.
---			create l_app
---			prepare
---				-- The next instruction launches GUI message processing.
---				-- It should be the last instruction of a creation procedure
---				-- that initializes GUI objects. Any other processing should
---				-- be done either by agents associated with GUI elements
---				-- or in a separate processor.
---			l_app.launch
---				-- No code should appear here,
---				-- otherwise GUI message processing will be stuck in SCOOP mode.
-			default_create
-			prepare
-			launch
-		end
 
 	create_interface_objects
 			-- Set up the attribute
@@ -65,18 +44,15 @@ feature {NONE} -- Initialization
 			create target
 		end
 
-	prepare
-			-- Prepare the application by either loading it from a previous
-			-- execution or create a new one if an old one doesn't exist.
+	initialize
+			-- Set up Current.
 		local
 			w: like first_window
 		do
---			initialize_directories
---			rebuild_application
-			if not is_application_loaded then
-				create w.make (target)
-				w.show
-			end
+			Precursor
+				-- Create a window, which puts itself into the `Main_windows' list
+			create w.make (target)
+			w.show
 		end
 
 	destroy
