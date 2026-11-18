@@ -176,7 +176,7 @@ feature {NONE} -- Implementation
 feature {NONE} -- Implementation (anchors)
 
 	target_anchor: ANY
-			-- Anchor for features using nodes.
+			-- Anchor for features using views.
 			-- Not to be called; just used to anchor types.
 			-- Declared as a feature to avoid adding an attribute.
 		require else
