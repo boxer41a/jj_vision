@@ -86,12 +86,7 @@ feature -- Element change
 				-- implies some EDITABLEs in the system.  I wanted the "Standard Interface"
 				-- cluster to stand alone and not need the "Dynamic Editor" cluster to which
 				-- this class belongs.
-			check attached {JJ_APPLICATION} (create {EV_ENVIRONMENT}).application as a then
-					-- because only JJ_APPLICATIONS should use this.  really ???
-				-- Get hold of any VIEW; `first_window' will work.
-				w := a.first_window
-				w.view_manager.draw_all_views
-			end
+			(create {SHARED}).view_manager.draw_all_views
 		end
 
 	set_schema (a_schema: like schema)

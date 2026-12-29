@@ -33,6 +33,20 @@ feature -- Access, restricted to descendants
 			create Result
 		end
 
+	jj_application: JJ_APPLICATION
+			-- The one application object
+		do
+			check attached application_cell.item as a then
+				Result := a
+			end
+		end
+
+	application_cell: CELL [detachable JJ_APPLICATION]
+			-- Holds the application; set by {JJ_APPLICATION}
+		once
+			create Result.put (Void)
+		end
+
 	view_manager: VIEW_MANAGER
 			-- Access to {VIEW}s in use in the application
 		once

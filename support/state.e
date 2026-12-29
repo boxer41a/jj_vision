@@ -60,9 +60,7 @@ feature {NONE} -- Implementation
 	application: JJ_APPLICATION
 			-- Handle to the current application
 		once
-			check attached {JJ_APPLICATION} (create {EV_ENVIRONMENT}).application as a then
-				Result := a
-			end
+			Result := (create {SHARED}).jj_application
 		end
 
 	new_view: ANY

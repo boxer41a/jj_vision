@@ -18,18 +18,8 @@ inherit
 		export
 			{NONE}
 				all
---			{ANY}
---				persistence_manager
-		undefine
-			default_create,
-			copy
-		end
-
-	EV_APPLICATION
 		redefine
-			create_interface_objects,
-			initialize,
-			destroy
+			default_create
 		end
 
 create
@@ -37,30 +27,69 @@ create
 
 feature {NONE} -- Initialization
 
-	create_interface_objects
-			-- Set up the attribute
+	frozen default_create
+			-- Create the application and run its event loop
 		do
-			Precursor {EV_APPLICATION}
-			create target
+			create_application_objects
+			create app				-- also pins the GUI to its thread
+			application_cell.put (Current)
+			initialize_interface
+			prepare_application
+			app.launch
 		end
 
-	initialize
-			-- Set up Current.
-		local
-			w: like first_window
+	create_application_objects
+			-- Create retained eiffel objects (i.e. attributes of this class)
+			-- This provides a two-step process to appease void safety
 		do
-			Precursor
-				-- Create a window, which puts itself into the `Main_windows' list
-			create w.make (target)
-			w.show
 		end
+
+	initialize_interface
+			-- Build widgets and construct the GUI
+			-- For example, this is where to create a main window and show it,
+			-- otherwise nothing will show when the application runs.
+		do
+				-- The window puts itself into the `main_windows' list
+			new_main_window.show
+		end
+
+	prepare_application
+			-- Actions to perform just before the event loop starts
+		do
+		end
+
+feature -- Access
+
+	new_main_window: JJ_MAIN_WINDOW
+			-- Get a new, top-level window
+		do
+			create Result.make (create {ANY})
+		end
+
+feature -- Status report
+
+	is_initialized: BOOLEAN
+				-- Is the current application in a usable state?
+			do
+				Result := not app.is_destroyed
+			end
+
+	transport_in_progress: BOOLEAN
+			-- Is a pick-and-drop or drag-and-drop under way?
+		do
+			Result := app.transport_in_progress
+		end
+
+feature -- Basic operations
 
 	destroy
-			-- Save the state of all main_windows and end the application.
+			-- End the application
 		do
 --			save_system_state
-			Precursor {EV_APPLICATION}
+			app.destroy
 		end
+
+feature {NONE} -- Initialization support
 
 	initialize_directories
 			-- Set up the datastores for the system info.
@@ -79,39 +108,10 @@ feature {NONE} -- Initialization
 
 feature -- Access
 
-	target: like target_anchor
-			-- The top/main object handled by this application
-
-	frozen first_window: like window_anchor
-			-- Anchor to describe the type of the windows in the program.
-		require
-			has_at_least_one_window: has_windows
-		do
-			check attached {like window_anchor} main_windows.first as w then
-				Result := w
-			end
-		ensure
-			result_exists: Result /= Void
-		end
-
---	command_manager: COMMAND_MANAGER is
---			-- Manages the COMMAND's called by the application to allow undo/redo capabilities.
---		once
---			create Result
---		end
-
 	application_state: APPLICATION_STATE
 			-- The state of the application.
 		do
 			create Result
-		end
-
-feature -- Status report
-
-	has_windows: BOOLEAN
-			-- Does at least one window exist in the application?
-		do
-			Result := not main_windows.is_empty
 		end
 
 feature -- Basic operations
@@ -165,6 +165,9 @@ feature -- Basic operations
 
 feature {NONE} -- Implementation
 
+	app: EV_APPLICATION
+			-- The Vision2 application used by Current
+
 	is_application_loaded: BOOLEAN
 			-- Was the last application state retrieved from a persistent file and
 			-- now ready to be used to initialize the application?
@@ -172,34 +175,6 @@ feature {NONE} -- Implementation
 
 	Default_application_state_name: STRING = "Application State"
 			-- To be used as file name of file containing the `state'.
-
-feature {NONE} -- Implementation (anchors)
-
-	target_anchor: ANY
-			-- Anchor for features using views.
-			-- Not to be called; just used to anchor types.
-			-- Declared as a feature to avoid adding an attribute.
-		require else
-			not_callable: False
-		do
-			check
-				do_not_call: False then
-					-- Because give no info; simply used as anchor.
-			end
-		end
-
-	window_anchor: JJ_MAIN_WINDOW
-			-- Anchor for the type of `first_window'
-			-- Not to be called; just used to anchor types.
-			-- Declared as a feature to avoid adding an attribute.
-		require else
-			not_callable: False
-		do
-			check
-				do_not_call: False then
-					-- Because give no info; simply used as anchor.
-			end
-		end
 
 end
 

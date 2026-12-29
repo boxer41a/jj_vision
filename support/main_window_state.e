@@ -140,7 +140,8 @@ feature {NONE} -- Implementation
 	new_view: JJ_MAIN_WINDOW
 			-- Create the `view_imp'
 		do
-			create Result.make (target)
+			Result := application.new_main_window
+			Result.set_target (target)
 		end
 
 invariant

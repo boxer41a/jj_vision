@@ -637,21 +637,17 @@ feature {JJ_MAIN_WINDOW, APPLICATION_STATE} -- Implementation (support routines)
 				-- If it is the last window then end the application.
 		do
 			uncancel
-			check attached {JJ_APPLICATION} (create {EV_ENVIRONMENT}).application as jj_app then
-					-- Because {JJ_MAIN_WINDOW} (this class) is for use in a {JJ_APPLICATION}.
---			if jj_app.persistence_manager.is_pending then
-				ask_to_save
+			ask_to_save
 --			end
-				if not is_cancelled.item then
-					if main_windows.count = 1 then
-							-- About to close the last window and therefore end the application,
-							-- so save it's state before destroying this last window.
-						end_application
-					else
-						main_windows.start
-						main_windows.prune (Current)
-						destroy
-					end
+			if not is_cancelled.item then
+				if main_windows.count = 1 then
+						-- About to close the last window and therefore end the application,
+						-- so save it's state before destroying this last window.
+					end_application
+				else
+					main_windows.start
+					main_windows.prune (Current)
+					destroy
 				end
 			end
 		end
@@ -719,9 +715,7 @@ feature {NONE} -- Implementation (support routines)
 	end_application
 			-- Close down the application
 		do
-			if attached (create {EV_ENVIRONMENT}).application as a then
-				a.destroy
-			end
+			application.destroy
 		end
 
 	preferences_dialog: EV_TITLED_WINDOW
@@ -776,10 +770,7 @@ feature {NONE} -- Implementation (dialogs)
 	commit_changes
 			-- Save any changed objects.
 		do
-			check attached {JJ_APPLICATION} (create {EV_ENVIRONMENT}).application as jj_app then
-					-- Because this is used by JJ_APPLICATIONs
---				jj_app.persistence_manager.commit
-			end
+--			application.persistence_manager.commit
 		end
 
 	File_save_dialog: EV_FILE_SAVE_DIALOG

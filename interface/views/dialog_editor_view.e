@@ -379,7 +379,8 @@ feature {CONTROL} -- implementation
 			if is_save_on_change then
 				save_record
 				disable_drawing
-				draw_views (record)
+--				draw_views (record)
+				view_manager.draw_views (record)
 				enable_drawing
 			end
 		end

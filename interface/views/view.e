@@ -128,10 +128,7 @@ feature -- Access
 	application: JJ_APPLICATION
 			-- The application in which Current resides.
 		do
-			check attached {JJ_APPLICATION} (create {EV_ENVIRONMENT}).application as app then
-					-- because this class is for use in a {JJ_APPLICATION}.
-				Result := app
-			end
+			Result := jj_application
 		end
 
 	pixmap: EV_PIXMAP
