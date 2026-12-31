@@ -423,10 +423,7 @@ feature -- Basic operations
 	child_object_changed_operations (a_target: ANY)
 			-- React to a change of `a_target' in one of the child
 			-- views of Current
-		require
---			is_parent
 		do
-			print ("VIEW.child_object_changed_operations %N")
 		end
 
 	on_notify_button_pressed (a_x, a_y, a_button: INTEGER; a_widget: VIEW)
