@@ -403,14 +403,14 @@ feature -- Basic operations
 			-- actions when that view's `target' was modified.
 		do
 			print ("{VIEW}.target_changed_operations %N")
-
+			draw
 		end
 
 	pick_notified_operations (a_target: ANY)
 			-- React to the pick of `a_target' from some view
 		do
 			print ("{VIEW}.pick_notified_operations on {" + generating_type.name + "}%N")
-
+			draw
 		end
 
 	pick_ended_operations

@@ -102,6 +102,7 @@ feature -- Element change
 			end
 			extend (a_command)
 --			execute
+			last_executed_index := count
 			check
 				last_executed_index = index_of (a_command, 1)
 			end
